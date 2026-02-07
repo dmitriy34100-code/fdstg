@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сорян Соне от Мити</title>
+    <style>
+        :root {
+            --accent: #333333;
+            --bg: #fdfdfd;
+            --text: #222222;
+            --border: #eeeeee;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: var(--bg);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+        }
+
+        .card {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .from-who {
+            font-size: 14px;
+            font-weight: bold;
+            color: #888;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .counter {
+            font-size: 11px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--accent);
+            font-size: 26px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        #compliment {
+            font-size: 22px;
+            line-height: 1.4;
+            min-height: 100px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .final-msg {
+            font-size: 32px;
+            font-weight: 900;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <div class="from-who">Сорян Соне от Мити (Димы)</div>
+    <div class="counter">ШАГ <span id="num">1</span> ИЗ 50</div>
+    
+    <div id="compliment">Ты самая крутая девчонка, которую я знаю ✨</div>
+    
+    <button class="btn" onclick="nextCompliment()">СЛЕДУЮЩИЙ ПУНКТ</button>
+</div>
+
+<script>
+    const compliments = [
+        "Ты самая крутая девчонка, которую я знаю ✨",
+        "Твоё чувство стиля просто зашкаливает 🎀",
+        "У тебя невероятные глаза, в которых можно утонуть ⭐",
+        "Ты безумно умная и интересная собеседница 🧠",
+        "Твоя улыбка способна осветить любой город 😊",
+        "Ты умеешь добиваться своего, и это восхищает 💪",
+        "С тобой даже просто молчать — в кайф 🎶",
+        "Твой смех — самый лучший звук на свете 😂",
+        "Ты искренняя, и это сейчас большая редкость 💎",
+        "Ты — человек с огромным и добрым сердцем ❤️",
+        "У тебя потрясающее чувство юмора 😜",
+        "Ты вдохновляешь меня быть лучше 📈",
+        "Твоя энергия заряжает всё вокруг ⚡",
+        "Ты самая очаровательная соня в мире 😴",
+        "С тобой всегда уютно и спокойно 🏡",
+        "Ты умеешь видеть красоту в мелочах 🎨",
+        "Твои идеи всегда самые нестандартные 💡",
+        "Ты очень сильная личность 🛡️",
+        "Твоя поддержка для меня очень важна ⚓",
+        "Ты умеешь удивлять, когда этого не ждешь 🎁",
+        "Твоя доброта делает этот мир мягче ☁️",
+        "Ты очень талантливая во многих вещах 🌟",
+        "С тобой любая прогулка превращается в приключение 🗺️",
+        "Ты умеешь слушать и слышать, а это ценно 🤗",
+        "Твоя харизма просто не знает границ 🔥",
+        "Ты невероятно женственная и грациозная 🕊️",
+        "Твой голос успокаивает лучше любой музыки 🎵",
+        "Ты — настоящая загадка, которую интересно разгадывать 🕵️",
+        "Ты заслуживаешь всего самого лучшего в мире 💐",
+        "Твой оптимизм заразителен 🌦️",
+        "Ты очень честная сама с собой и с другими 🍃",
+        "Ты умеешь делать этот мир ярче 🌈",
+        "Твои мечты обязательно сбудутся, я верю 🌠",
+        "Ты — маленькое солнце в пасмурный день ☀️",
+        "С тобой я чувствую себя самим собой 🫂",
+        "Твой взгляд меняет мое настроение за секунду 👁️",
+        "Ты очень внимательна к деталям 🔍",
+        "Твоя целеустремленность поражает 🎯",
+        "Ты самая милая, даже когда ворчишь 🐣",
+        "Ты уникальная, другой такой точно нет 🪐",
+        "Твоя легкость на подъем вдохновляет 🎈",
+        "Ты очень мудрая не по годам 🦉",
+        "Твоя искренность подкупает с первой минуты 💞",
+        "Ты умеешь создавать праздник из ничего 🎉",
+        "Ты — самый лучший подарок судьбы 💝",
+        "С тобой хочется делиться всем самым важным 📱",
+        "Твоя стойкость заслуживает уважения 🗿",
+        "Ты очень красивая, и это факт 🌹",
+        "Ты — моя бесконечная радость 💖",
+        "Ты просто Соня, и это самое главное 👑"
+    ];
+
+    let current = 0;
+
+    function nextCompliment() {
+        current++;
+        const card = document.getElementById('mainCard');
+        const compDiv = document.getElementById('compliment');
+        const numSpan = document.getElementById('num');
+        
+        if (current >= compliments.length) {
+            card.innerHTML = `
+                <div class="from-who">Сорян Соне от Мити (Димы)</div>
+                <div class="final-msg" style="margin: 40px 0;">СОНЯ СОРЯН</div>
+                <p>Надеюсь, мы в расчете? 🥺</p>
+            `;
+            return;
+        }
+        
+        compDiv.style.opacity = 0;
+        
+        setTimeout(() => {
+            compDiv.innerText = compliments[current];
+            numSpan.innerText = current + 1;
+            compDiv.style.opacity = 1;
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
